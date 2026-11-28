@@ -24,8 +24,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Instalar dependencias
-        run: npm install
+        run: npm install --legacy-peer-deps
       - name: Compilar sitio
         run: npm run build
       - name: Subir build para GitHub Pages
